@@ -1,107 +1,143 @@
+
 # EXP-5-DFF-TFF
-# Design and Verification of D Flip-Flop and T Flip-Flop
+
+## EXPERIMENT 5
+### DESIGN AND VERIFICATION OF D FLIP-FLOP AND T FLIP-FLOP
+
 ## Aim
-To design and verify a D Flip-Flop and a T Flip-Flop using Verilog HDL, and to observe their behaviour using a testbench and VCD waveform.
-## Theory / Synopsis
-A D Flip-Flop (Data / Delay Flip-Flop) is an edge-triggered sequential element that transfers the value present at its input D to the output Q on the active (rising) edge of the clock. It is commonly used to store one bit of data and eliminates the race-around problem seen in level-triggered latches.
-A T Flip-Flop (Toggle Flip-Flop) is an edge-triggered sequential element whose output toggles (complements) on every active clock edge when the toggle input T is high, and holds its previous state when T is low. It is widely used in counter and frequency-divider circuits.
-Both flip-flops used here are also provided with an active-high asynchronous reset that forces Q to 0 irrespective of the clock.
-## Boolean / Characteristic Equations
+
+To implement D and T Flip-Flops using Verilog HDL and examine their sequential behaviour through simulation and waveform analysis.
+
+## Theory / Overview
+
+A D Flip-Flop is a sequential logic circuit that stores a single bit of information. At every active rising edge of the clock, the value applied at input D is transferred to output Q. The stored value remains unchanged until the next active clock edge.
+
+A T Flip-Flop is a sequential circuit that changes its output state whenever the toggle input T is HIGH during the active clock edge. When T is LOW, the previous output is retained. This circuit is commonly used in digital counters and frequency division applications.
+
+Both circuits in this experiment include an active-HIGH asynchronous reset. When reset is activated, the output is immediately cleared to zero without waiting for a clock transition.
+
+## Characteristic Equations
+
 ### D Flip-Flop
+
 Q(next) = D
+
 ### T Flip-Flop
-Q(next) = T ⊕ Q   (Q(next) = Q if T = 0, Q(next) = Q' if T = 1)
-## Files to be Created
-<img width="625" height="50" alt="image" src="https://github.com/user-attachments/assets/65034a51-5642-46ac-940a-f7ee975cea9c" />
+
+Q(next) = T ⊕ Q
+
+- When T = 0, the output retains its previous value.
+- When T = 1, the output changes to its complement.
+
+## Files Used
+
+| File Name | Description |
+|---|---|
+| dff_tff.v | Contains the D and T Flip-Flop designs |
+| tb.v | Testbench for applying inputs and checking outputs |
+| dff_tff.vcd | Stores the generated waveform data |
 
 ## Design / RTL Program
 
 ## Testbench Program
 
-
-
 ## Truth Table
 
-<img width="349" height="264" alt="image" src="https://github.com/user-attachments/assets/d05e6f9d-ff68-466e-9eb8-52e22fa1b961" />
+The truth table represents the output conditions of the D and T Flip-Flops, including their respective input and reset conditions.
+
+<img width="349" height="264" alt="Truth Table" src="https://github.com/user-attachments/assets/d05e6f9d-ff68-466e-9eb8-52e22fa1b961" />
 
 ## Simulation Procedure
 
-STEP 1 – Open Terminal
+### STEP 1 – Open Terminal
 
-Open a terminal in the experiment folder.
+Launch the Linux terminal and navigate to the directory containing the experiment files.
 
-STEP 2 – Load Synopsys Environment
+### STEP 2 – Initialize Synopsys Environment
+
+Load the Synopsys tools by executing:
+
+```bash
 source /synopsys/start.sh
+```
 
-STEP 3 – Compile Using VCS
+### STEP 3 – Compile the Verilog Files
+
+Enter the following command:
+
+```bash
 vcs dff_tff.v tb.v -full64
-If compilation is successful, VCS generates the simulation executable:
-simv
+```
 
-STEP 4 – Run Simulation
+Once compilation is completed successfully, VCS creates the simulation executable named `simv`.
+
+### STEP 4 – Run the Simulation
+
+Execute the compiled program:
+
+```bash
 ./simv
-The terminal displays the reset, clock, D/T inputs and the corresponding outputs Qd and Qt at every change (via $monitor). A VCD waveform file is also generated:
-dff_tff.vcd
+```
 
-STEP 5 – Open DVE
-dve -full64
-Other option:
+The terminal displays the clock, reset, input and output values during simulation.
+
+The waveform information is saved in the file:
+
+`dff_tff.vcd`
+
+### STEP 5 – Launch DVE
+
+Open the waveform analysis tool using:
+
+```bash
 dve -full64 &
-A DVE environment will open.
+```
+
+The DVE graphical interface will appear.
 
 ## DVE Waveform Verification
 
-In DVE:
-●	Open the testbench hierarchy.
+Perform the following operations in DVE:
 
-●	Locate the signals: clk, rst, D, Qd, T, Qt.
+1. Expand the testbench hierarchy.
+2. Identify the signals clk, rst, D, Qd, T and Qt.
+3. Add the required signals to the waveform window.
+4. Run the simulation and examine the signal transitions.
+5. Check whether Qd receives the value of D at every rising clock edge when reset is inactive.
+6. Verify that Qt changes its state whenever T is HIGH at a rising clock edge.
+7. Confirm that Qt maintains its previous state when T is LOW.
+8. Activate the reset and check that both outputs become zero immediately, regardless of the clock state.
 
-●	Add the signals to the waveform window.
-
-●	Run / inspect the waveform.
-
-●	Verify that Qd follows D on every rising edge of clk when rst = 0.
-
-●	Verify that Qt toggles on every rising edge of clk when T = 1 and rst = 0, and holds its value when T = 0.
-
-●	Confirm that both Qd and Qt go to 0 immediately whenever rst = 1, independent of clk.
-
-The waveform should agree with the truth table.
+Compare the observed waveforms with the expected flip-flop behaviour.
 
 ## Expected Result
 
-The D Flip-Flop and T Flip-Flop were realized using Verilog HDL:
+The D and T Flip-Flops are implemented using Verilog HDL with the following characteristic equations:
 
-Q(next) = D   (D Flip-Flop)
-Q(next) = T ⊕ Q   (T Flip-Flop)
+- D Flip-Flop: Q(next) = D
+- T Flip-Flop: Q(next) = T ⊕ Q
 
-The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
+Both circuits are expected to operate correctly with rising-edge clock triggering and active-HIGH asynchronous reset. Their functionality is verified using Synopsys VCS and DVE.
 
-**## Output**
-
+## OUTPUT
 
 ## Viva-Voce Questions
 
-●	What is the difference between a latch and a flip-flop?
-
-●	Why is the D flip-flop also called a 'delay' element?
-
-●	How is a T flip-flop derived from a JK flip-flop?
-
-●	What is the characteristic equation of a T flip-flop, and what does it mean when T = 1?
-
-●	What is the difference between synchronous and asynchronous reset? Which one is used here?
-
-●	Why is posedge used in the sensitivity list, and what does 'posedge clk or posedge rst' achieve?
-
-●	What is the purpose of a Verilog testbench?
-
-●	Why is a VCD file generated, and what does $dumpvars(0, tb) do?
-
-●	How would you construct a T flip-flop using a D flip-flop and an XOR gate?
-
-●	How can a chain of T flip-flops be used to build an asynchronous binary counter?
+1. What is the basic function of a sequential circuit?
+2. What is meant by an edge-triggered device?
+3. How many stable states can a flip-flop have?
+4. What is the significance of the clock signal in sequential circuits?
+5. What happens to the stored data when the clock is inactive?
+6. What is meant by the toggle operation?
+7. Which flip-flop is commonly used for storing binary information?
+8. What is the role of the reset input in a flip-flop?
+9. What is the difference between positive-edge and negative-edge triggering?
+10. What is meant by the present state of a flip-flop?
+11. What is the next-state output in sequential logic?
+12. Why are flip-flops essential in register design?
+13. What is the relationship between clock frequency and the operation of a T Flip-Flop?
+14. What is the difference between combinational and sequential circuits?
 
 ## Result
 
-Thus, the D Flip-Flop and T Flip-Flop were designed, implemented using Verilog HDL, successfully simulated using Synopsys VCS, and verified using Synopsys DVE.
+Thus, the D Flip-Flop and T Flip-Flop were successfully designed and implemented using Verilog HDL. Their sequential operations were simulated using Synopsys VCS and verified through waveform analysis in Synopsys DVE.
